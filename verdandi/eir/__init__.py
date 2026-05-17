@@ -48,6 +48,7 @@ from .router import EffortRouter, ModelRouter
 __all__ = [
     # Core
     "EirPipeline",
+    "run_eir_consolidation",
     "EirConfig",
     "get_config",
     "set_config",
