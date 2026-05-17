@@ -137,6 +137,7 @@ class EirPipeline:
             "consolidation": {},
             "backup": {},
             "integrity": {},
+            "timings": {},
         }
 
         logger.info(
@@ -491,3 +492,21 @@ class EirPipeline:
             if hasattr(self._huginn, 'close'):
                 self._huginn.close()
             self._huginn = None
+
+
+# ─── VERÐANDI Integration Hook ─────────────────────────────────────
+def run_eir_consolidation(effort: str = "standard") -> Dict[str, Any]:
+    """Convenience entry point for VERÐANDI / heartbeat integration.
+    
+    Optimized for periodic calls from the nervous system reactor.
+    Returns structured results suitable for nerve impulses and logging.
+    """
+    from .config import get_config
+    config = get_config()
+    pipeline = EirPipeline(config=config)
+    try:
+        result = pipeline.run(effort=EffortLevel(effort))
+        logger.info("Eir consolidation integrated into VERÐANDI complete")
+        return result
+    finally:
+        pipeline.close()
