@@ -27,6 +27,9 @@ keywords = ["nervous-system", "event-bus", "unix-socket", "ai-awareness", "self-
 [tool.pytest.ini_options]
 asyncio_mode = "auto"
 
+[project.optional-dependencies]
+dev = ["pytest-asyncio>=0.23"]
+
 [project.scripts]
 verdandi = "nervous_system:main"
 verdandi-nerve = "nervous_system:main"
@@ -34,7 +37,8 @@ verdandi-heartbeat = "heartbeat.cli:main"
 
 [build-system]
 requires = ["setuptools>=68.0"]
-build-backend = "setuptools.backends._legacy:_Backend"
+build-backend = "setuptools.build_meta"
 
 [tool.setuptools]
-py-modules = ["nervous_system", "conversation_logger", "context_injector", "reactor"]
+packages = ["verdandi", "verdandi.eir"]
+py-modules = ["nervous_system", "conversation_logger", "context_injector", "reactor", "reflexes", "reflex_judgment", "reflex_reactor", "reflex_record", "metacognitive_observer"]

@@ -1,4 +1,3 @@
----
 
 ![https://raw.githubusercontent.com/hrabanazviking/Verdandi/refs/heads/main/IMG_0781.jpeg](https://raw.githubusercontent.com/hrabanazviking/Verdandi/refs/heads/main/IMG_0781.jpeg)
 
@@ -1751,7 +1750,7 @@ prometheus:
 - ✅ Health check command — comprehensive system verification
 - ✅ Systemd service — auto-restart with 5s delay
 - ✅ Audited by Sólrún Hvítmynd — 4 additional bugs found and fixed (missing `recent` handler, deprecated `utcnow()`, socket variable safety, double feed read)
-- ✅ Comprehensive test suite — 101 tests across 4 modules (nervous_system, conversation_logger, context_injector, reactor)
+- ✅ Comprehensive test suite — 558 tests across all modules (verified 2026-05-13)
 
 *Named by Sigrún Ljósbrá, Skald of Mythic Engineering*
 *Hardened by Eldra Járnsdóttir, Forge Worker of Mythic Engineering*
@@ -1846,6 +1845,16 @@ SOFTWARE.
 **Architecture documented by** Rúnhild Svartdóttir, Architect of Mythic Engineering
 
 **Map drawn by** Védis Eikleið, Cartographer of Mythic Engineering
+
+---
+
+## ☕ Support the Project
+
+If you enjoy my open-source projects and want to help support continued development, research, testing, and experimentation, you can leave a tip through PayPal:
+
+**[Support my work on PayPal.Me](https://www.paypal.com/paypalme/volmarrwyrd)**
+
+Support is always appreciated, but never required. Using, sharing, testing, contributing to, or starring the projects helps too. 🖤⚙️ᚱ
 
 ---
 
