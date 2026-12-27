@@ -45,8 +45,10 @@ class LinearRegression:
 
     @staticmethod
     def fit(xs: list[float], ys: list[float]) -> dict:
-        """Fit a linear model and return slope, intercept, r_squared."""
+        """Fit a linear model; raise ValueError for unequal series lengths."""
         n = len(xs)
+        if n != len(ys):
+            raise ValueError("xs and ys must have the same length")
         if n < 2:
             return {"slope": 0.0, "intercept": ys[0] if ys else 0.0,
                     "r_squared": 0.0, "n": n, "confidence": "insufficient"}

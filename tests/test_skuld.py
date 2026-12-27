@@ -63,6 +63,41 @@ class TestLinearRegression:
         assert result["confidence"] == "insufficient"
         assert result["n"] == 1
 
+    @pytest.mark.parametrize("xs, ys", [
+        ([0, 1, 2], [10, 12]),
+        ([0, 1], [10, 12, 14]),
+        ([], [10]),
+        ([0], []),
+        ([0], [10, 12]),
+        ([0, 1], []),
+    ])
+    def test_mismatched_lengths_rejected(self, xs, ys):
+        """Unequal coordinate lengths must never produce a prediction."""
+        with pytest.raises(ValueError, match="same length"):
+            LinearRegression.fit(xs, ys)
+
+    def test_empty_matched_data(self):
+        """Two empty series retain the insufficient-data result."""
+        assert LinearRegression.fit([], []) == {
+            "slope": 0.0, "intercept": 0.0, "r_squared": 0.0,
+            "n": 0, "confidence": "insufficient",
+        }
+
+    def test_single_matched_data(self):
+        """A single matched observation retains its intercept."""
+        assert LinearRegression.fit([7], [50]) == {
+            "slope": 0.0, "intercept": 50, "r_squared": 0.0,
+            "n": 1, "confidence": "insufficient",
+        }
+
+    def test_two_matched_points(self):
+        """The smallest usable matched input still fits normally."""
+        result = LinearRegression.fit([0, 1], [10, 12])
+        assert result == {
+            "slope": 2.0, "intercept": 10.0, "r_squared": 1.0,
+            "n": 2, "confidence": "low",
+        }
+
     def test_predict(self):
         """Prediction should use the fitted model."""
         model = {"slope": 2.0, "intercept": 10.0}
