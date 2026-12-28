@@ -163,3 +163,19 @@ Default branch `main` at [`11e2c8584581`](https://github.com/hrabanazviking/Verd
 6. heartbeat/paths.py reset_paths/resolve_path: publish a fully constructed replacement cache under a synchronization boundary rather than clear then repopulate shared state, preserving a coherent path snapshot under concurrent readers; use barrier-controlled fixture threads.
 7. heartbeat/paths.py resolve_path: distinguish path-valued configuration keys from platform metadata keys instead of attempting Path conversion on an accidental Boolean lookup; test a valid path, known metadata name and unknown name.
 8. heartbeat/paths.py ensure_dirs: report the failed named directory role with a chained filesystem error when directory creation fails midway, helping diagnose configuration without discarding prior creation state; use a fake directory creator refusing one role.
+
+## 2026-12-28
+
+Default branch `main` at [`3c518a6f6bec`](https://github.com/hrabanazviking/Verdandi/tree/3c518a6f6becb614ffbba86f73fba7fee5673c3b); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: heartbeat/actions/base.py, heartbeat/prometheus.py, prior SAGA_IDEAS.md.
+
+1. heartbeat/actions/base.py BaseAction.execute: separate admission reservation and action execution so competing calls for the same synthetic cooldown identity cannot both run; prove with barrier-synchronized harmless stub actions.
+2. heartbeat/actions/base.py ActionResult.to_dict: return owned nested details and target lists rather than references to active result, preventing reporting code from mutating recorded outcomes; edit a fabricated exported dictionary and verify original.
+3. heartbeat/actions/base.py register_action: reject duplicate action registry names unless explicit replacement policy permits it, avoiding silent shadowing; register harmless synthetic classes with identical names.
+4. heartbeat/actions/base.py BaseAction.should_trigger: validate configured severity before indexing the ordered enum list and emit contextual diagnostics for unsupported values; test fabricated bad and valid enum configuration.
+5. heartbeat/prometheus.py Metric.set: verify supplied label keys exactly match the declared schema (rather than silently empty or ignoring unexpected fields); test missing, extra and complete synthetic labels.
+6. heartbeat/prometheus.py MetricsRegistry.update_from_state: normalize missing/non-numeric health fields to explicit unknown observation rather than failed conversion or fabricated zero confidence; compare null, invalid and finite synthetic values.
+7. heartbeat/prometheus.py MetricsHandler.do_GET: distinguish exporter-liveness from latest heartbeat availability and age; inspect a fixture with initialized registry but no pulse, then a stale and recent fake-clock observation.
+
+Limitations: Prior exporter snapshot, label escaping, lifecycle and cooldown-clock ideas excluded; no daemon execution.
