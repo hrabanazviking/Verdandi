@@ -179,3 +179,22 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: heartbeat/act
 7. heartbeat/prometheus.py MetricsHandler.do_GET: distinguish exporter-liveness from latest heartbeat availability and age; inspect a fixture with initialized registry but no pulse, then a stale and recent fake-clock observation.
 
 Limitations: Prior exporter snapshot, label escaping, lifecycle and cooldown-clock ideas excluded; no daemon execution.
+
+## 2026-12-29
+
+Default branch `main` at [`b42a11c7b1a4`](https://github.com/hrabanazviking/Verdandi/tree/b42a11c7b1a406f6eaf443b0a03de5d0babc1c0d); active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: heartbeat/checks/{base,eir,mimir}.py and heartbeat/config.py; prior ledger; heartbeat/checks/huginn.py.
+
+1. heartbeat/checks/base.py BaseCheck.detail_message: select severity from actually present issue levels rather than assuming warning whenever no critical exists; handle unknown-only and ok-only input without StopIteration. Table-test all levels and mixed examples.
+2. heartbeat/checks/eir.py EirCheck._perform_check: report each probe's unavailable state and return UNKNOWN if no applicable measurements are obtained, rather than all checks passing. Stub all missing, one missing, warning and healthy cases.
+3. heartbeat/checks/eir.py EirCheck._read_cpu_temp: select thermal zone by typed CPU label and documented fallback rather than first arbitrary thermal zone. Mock GPU-first and CPU-second sysfs trees.
+4. heartbeat/checks/eir.py EirCheck._read_ram: distinguish absent MemAvailable from measured zero, using documented fallback or unavailable result. Test mock meminfo with omitted, zero and valid fields.
+5. heartbeat/checks/eir.py EirCheck._read_pi_throttle: parse the documented hexadecimal flag value, distinguish zero current throttling from historical flags and malformed output. Table-test inert command results only.
+6. heartbeat/checks/mimir.py MimirCheck._check_mimir_db: derive integrity severity from PRAGMA result rather than recording it while returning DB OK; stub healthy and corruption-indicating result strings.
+7. heartbeat/checks/mimir.py MimirCheck._check_mimir_db: distinguish unavailable/missing table from measured zero count and retain partial total coverage. Use disposable empty DB and synthetic expected-schema DB.
+8. heartbeat/checks/mimir.py MimirCheck._check_conversation_log: retain the actual last valid parsed timestamp rather than first-five/every-thousand sample timestamp; test 1,002 fabricated events with malformed final row and known preceding timestamp.
+9. heartbeat/checks/huginn.py HuginnCheck._perform_check: key per-repository results by canonical path or stable ID, not basename, preventing same-named repositories from overwriting each other in reports. Test two synthetic paths sharing a basename.
+10. heartbeat/checks/huginn.py HuginnCheck._scan_for_repos: compare configured ignored paths using normalized path ancestry rather than string prefix; test a skipped directory and similarly named sibling.
+
+Limitations: Static review only; no tests executed or repository changes.
