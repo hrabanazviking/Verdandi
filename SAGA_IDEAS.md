@@ -198,3 +198,44 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Code: heartbe
 10. heartbeat/checks/huginn.py HuginnCheck._scan_for_repos: compare configured ignored paths using normalized path ancestry rather than string prefix; test a skipped directory and similarly named sibling.
 
 Limitations: Static review only; no tests executed or repository changes.
+
+
+## 2026-12-30
+
+Default branch `main` at [`2bef7486c253`](https://github.com/hrabanazviking/Verdandi/tree/2bef7486c2536bb69535a5d23c5edd428c94163c); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Static source review: heartbeat/checks/skuld.py, heartbeat/checks/urdr.py, heartbeat/checks/huginn.py; cumulative SAGA_IDEAS.md including Dec 29.
+
+1. **heartbeat/checks/skuld.py LinearRegression.fit** — Center x coordinates and compute covariance directly to avoid cancellation with epoch-sized coordinates.
+   - Payoff: Stable small slopes across long timelines.
+   - Check: Compare fitted slopes on coordinates near 0 and shifted by 1e12.
+2. **heartbeat/checks/skuld.py LinearRegression.fit** — Reject nonfinite sample values before sums and publish typed invalid-data result.
+   - Payoff: Prevents meaningless forecasts.
+   - Check: NaN, infinity and finite samples.
+3. **heartbeat/checks/skuld.py LinearRegression.fit** — Keep full precision for downstream calculations and round only displayed values.
+   - Payoff: Preserve slow growth trends.
+   - Check: Test small positive slope that rounds to zero at six decimals.
+4. **heartbeat/checks/skuld.py AnomalyDetector.__init__** — Validate window integer >=2 and finite positive threshold.
+   - Payoff: Avoid empty-window division and impossible anomaly settings.
+   - Check: Parameter table with 0, 1, bool, NaN and valid limits.
+5. **heartbeat/checks/skuld.py AnomalyDetector.detect** — Represent departure from zero-variance baseline as an explicit change-point class rather than omitting it.
+   - Payoff: Detect step changes after flat periods.
+   - Check: Constant baseline followed by one changed value.
+6. **heartbeat/checks/skuld.py AnomalyDetector.detect** — Maintain rolling sum and centered variance with numerically stable update instead of repeated slice and scans.
+   - Payoff: Lower prediction CPU overhead.
+   - Check: Compare exact labels against reference at several window sizes on seeded data.
+7. **heartbeat/checks/skuld.py CapacityPredictor.predict_exhaustion** — Fit on actual monotonic normalized sample timestamps instead of enumeration and fixed minute cadence.
+   - Payoff: Meaningful forecast during gaps and changed schedule.
+   - Check: Same usage sequence under one-minute and ten-minute intervals.
+8. **heartbeat/checks/skuld.py CapacityPredictor.predict_exhaustion** — Handle current measured usage already at threshold before extrapolation.
+   - Payoff: Avoid 'no risk' when already at threshold.
+   - Check: Test flat 96%, decreasing 97%, rising 90% with threshold 95.
+9. **heartbeat/checks/skuld.py CapacityPredictor.predict_exhaustion** — Use non-rounded estimates for urgency boundaries, rounding only output.
+   - Payoff: Avoid threshold changes from presentation rounding.
+   - Check: Test horizons 7.01, 7.00, 30.01 and 30.00 days.
+10. **heartbeat/checks/skuld.py TrendClassifier.classify** — Validate trend vocabulary and finite nonnegative variability rather than quietly assigning default emotion.
+   - Payoff: Unknown inputs remain unknown.
+   - Check: Table of invalid trend/negative stability and valid stable trends.
+
+Coverage note: Sampled source only; proposals untested, no code executed.
+
