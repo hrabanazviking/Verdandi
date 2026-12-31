@@ -239,3 +239,43 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: Static source
 
 Coverage note: Sampled source only; proposals untested, no code executed.
 
+
+
+## 2026-12-31
+
+Default branch `main` at [`3261cce0da18`](https://github.com/hrabanazviking/Verdandi/tree/3261cce0da18fcb5e856d5867b9cda5017ddaf10); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **heartbeat/checks/huginn.py _discover_repos** — Expose counts for explicitly configured paths missing repositories separately from automatic discovery.
+   - Payoff: Make watch coverage visible rather than silently ignoring requested entries.
+   - Check: Fake valid and nonexistent watch paths.
+2. **heartbeat/checks/huginn.py _scan_for_repos** — Track visited resolved directories within discovery depth to skip redundant alias traversals.
+   - Payoff: Avoid repeated walks through directory aliases.
+   - Check: Temporary tree with symlink aliases and bounded scan.
+3. **heartbeat/checks/huginn.py _perform_check** — Distinguish unknown child result from all healthy in summary message.
+   - Payoff: Incomplete scan cannot masquerade as clean.
+   - Check: Synthetic one unknown and one OK result.
+4. **heartbeat/checks/huginn.py _check_repo** — Recognize detached HEAD as its own informational state rather than normal named branch.
+   - Payoff: Clarifies why upstream checks are unavailable.
+   - Check: Disposable detached and named branch fixtures.
+5. **heartbeat/checks/huginn.py _check_repo** — Parse porcelain status with NUL record handling to support unusual filenames and renames.
+   - Payoff: Consistent dirty file counts across filenames.
+   - Check: Disposable repo with newline filename and rename.
+6. **heartbeat/checks/huginn.py _count_unpushed** — Expose whether comparison used configured upstream or fallback tracking ref.
+   - Payoff: Interpret status relative to actual evidence.
+   - Check: Fake upstream success, origin fallback and unavailable refs.
+7. **heartbeat/checks/huginn.py _perform_check** — Record aggregate repositories with stale branches separately from total stale branch count.
+   - Payoff: Avoid interpreting repo count as branch count.
+   - Check: Two fake repos with multiple stale branches.
+8. **heartbeat/checks/huginn.py _check_repo** — Make stale branch warning count threshold separately configurable from age threshold.
+   - Payoff: Adjust warning policy to large projects.
+   - Check: Fake counts around configured threshold.
+9. **heartbeat/checks/huginn.py _scan_for_repos** — Surface skipped permission-error subtree count in scan coverage.
+   - Payoff: Operators can see incomplete traversal without requiring additional privileges.
+   - Check: Mock inaccessible directory and normal sibling.
+10. **heartbeat/checks/huginn.py _check_repo** — Include observation timestamp and local tracking-ref freshness qualification in receipt.
+   - Payoff: Avoid confusing offline observations with remote state.
+   - Check: Mock two local comparisons with different observation times.
+
+Coverage note: 10 qualifying public proposals; bounded sample, no code changes or tests executed.
