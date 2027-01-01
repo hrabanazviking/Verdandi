@@ -279,3 +279,43 @@ Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinne
    - Check: Mock two local comparisons with different observation times.
 
 Coverage note: 10 qualifying public proposals; bounded sample, no code changes or tests executed.
+
+
+## 2027-01-01
+
+Default branch `main` at [`19384355d34f`](https://github.com/hrabanazviking/Verdandi/tree/19384355d34f5a9c6d3fe28ae3d5f408d1159aa0); public, active.
+
+Proposal-only review by Sága | RuneForgeAI Research Skald. Scope: bounded pinned-source sample and cumulative idea-ledger comparison. No execution.
+
+1. **heartbeat/checks/mimir.py MimirCheck._perform_check** — Uniform subsystem summary: Derive primary message from all subresults, including state database and vault checks.
+   - Payoff: Prevents healthy message with a divergent worst severity.
+   - Check: Fake only state-db critical and only vault warning..
+2. **heartbeat/checks/mimir.py MimirCheck._perform_check** — Scoped health count: Label healthy subsystem count and unknown subsystem count separately in summary.
+   - Payoff: Avoids equating partially observed subsystem set with complete healthy state.
+   - Check: Mock mixed OK and unknown results..
+3. **heartbeat/checks/mimir.py MimirCheck._check_mimir_db** — Independent size and integrity observations: Keep critical-size threshold as one finding while allowing bounded integrity observation or explicit skip.
+   - Payoff: Preserves evidence under high capacity pressure.
+   - Check: Mock oversize database with integrity skipped or available..
+4. **heartbeat/checks/mimir.py MimirCheck._check_mimir_db** — Measure full SQLite footprint: Report WAL and SHM sidecar bytes if present separately from main DB bytes.
+   - Payoff: Captures write-heavy footprint without counting unknown files.
+   - Check: Temporary SQLite fixtures with and without sidecars..
+5. **heartbeat/checks/mimir.py MimirCheck._check_mimir_db** — Query budget: Provide separate bounded time budget for integrity/count queries and mark timeout coverage partial.
+   - Payoff: Avoids slow diagnostic blocking entire heartbeat.
+   - Check: Mock delayed integrity probe and unchanged other observations..
+6. **heartbeat/checks/mimir.py MimirCheck._check_conversation_log** — Checkpoint incremental line counting: Cache last counted byte offset with file identity and reset on rotation/truncation; distinguish partial last row.
+   - Payoff: Avoids rereading entire growing log each heartbeat.
+   - Check: Disposable append, truncation and replacement fixtures..
+7. **heartbeat/checks/mimir.py MimirCheck._check_conversation_log** — Parse coverage receipt: Track sampled parse failures separately from total physical line count.
+   - Payoff: Makes count and timestamp evidence interpretable.
+   - Check: Fixture with blank and malformed sampled rows..
+8. **heartbeat/checks/mimir.py MimirCheck._check_nerve_feed** — Freshness classification: Apply declared warning and critical age thresholds to parsed last event with explicit unknown timestamp fallback.
+   - Payoff: Makes advertised freshness monitoring actionable.
+   - Check: Frozen-time recent, stale and missing timestamp fixtures..
+9. **heartbeat/checks/mimir.py MimirCheck._check_nerve_feed** — Record validity count: Accept mapping event rows only and report malformed or nonmapping entries separately.
+   - Payoff: Prevents one structurally invalid JSON line obscuring valid earlier events.
+   - Check: Mixed list, object and malformed rows fixture..
+10. **heartbeat/checks/mimir.py MimirCheck._check_state_db** — Initialization evidence: Separate expected pre-first-pulse missing state from missing state after established history.
+   - Payoff: Distinguishes initialization from unexpected loss without recreating files.
+   - Check: Synthetic lifecycle flag with absent store before/after first pulse..
+
+Coverage note: 10 qualifying public proposals; bounded sample, no code changes or tests executed.
